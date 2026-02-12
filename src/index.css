@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+
+
+/* Add at bottom of src/index.css */
+
+/* perspective container */
+.perspective {
+  perspective: 1200px;
+}
+
+/* preserve 3d for flipping parent */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* backface hidden helper */
+.backface-hidden {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* rotated back face */
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* rotate transition helper */
+.flip-transition {
+  transition: transform 0.7s cubic-bezier(.2,.9,.3,1);
+  transform-style: preserve-3d;
+}
+
+/* ensure front and back occupy same space */
+.card-face {
+  position: absolute;
+  inset: 0;
+}
+
+/* bottom gradient overlay on image */
+.img-bottom-gradient {
+  background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.6) 100%);
+}
+
+/* make sure to hide overflow rounded corners properly */
+.rounded-clip {
+  overflow: hidden;
+  border-radius: 1rem; /* matches rounded-2xl */
+}
+
+
+
+/* flip on hover using group */
+.group:hover .flip-transition {
+  transform: rotateY(180deg);
+}
+
+
+
+
+/* 🌌 Universal twinkling + floating background for entire site */
+body {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  color: white;
+}
+
+/* Twinkling stars */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent url("https://i.ibb.co/3NfRkV8/twinkling.png") repeat;
+  animation: moveTwinkling 200s linear infinite;
+  z-index: -1;
+  opacity: 0.6;
+}
+
+/* Floating clouds/particles */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent url("https://i.ibb.co/gvP2vRz/clouds.png") repeat;
+  animation: moveClouds 250s linear infinite;
+  z-index: -1;
+  opacity: 0.4;
+}
+
+/* Animation keyframes */
+@keyframes moveTwinkling {
+  from { background-position: 0 0; }
+  to { background-position: -10000px 5000px; }
+}
+
+@keyframes moveClouds {
+  from { background-position: 0 0; }
+  to { background-position: 10000px 0; }
+}
